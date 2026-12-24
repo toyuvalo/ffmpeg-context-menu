@@ -3,3 +3,4 @@ installer.sed
 
 # Launcher build output
 build/
+scratch/

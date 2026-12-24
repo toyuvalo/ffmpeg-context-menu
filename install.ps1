@@ -1,4 +1,4 @@
-# install.ps1 — Register FFmpeg context menu entries (no admin required)
+﻿# install.ps1 — Register FFmpeg context menu entries (no admin required)
 # Run: powershell -ExecutionPolicy Bypass -File install.ps1
 # The one-click installer (FFmpegConvertSetup.exe) does the same without PowerShell.
 
@@ -20,6 +20,8 @@ if (-not (Test-Path $launcherPath)) {
         exit 1
     }
 }
+# The launcher starts the script from its own folder.
+Copy-Item -LiteralPath $scriptPath -Destination (Split-Path -Parent $launcherPath) -Force
 
 Write-Host "Installing FFmpeg Context Menu..." -ForegroundColor Cyan
 

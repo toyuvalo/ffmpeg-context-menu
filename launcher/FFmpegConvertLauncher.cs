@@ -1,4 +1,4 @@
-// FFmpegConvertLauncher.cs -- FFmpegConvert.exe, the right-click entry point (v1.4.0)
+// FFmpegConvertLauncher.cs -- FFmpegConvert.exe, the right-click entry point (v1.4.3)
 // Replaces launcher.vbs. A wscript-run VBScript that starts a hidden PowerShell
 // window is a classic malware chain, and antivirus flags installers built on it.
 // VBScript is also being removed from Windows. Same logic as the VBS (v2.1.0):
@@ -22,8 +22,8 @@ using System.Threading;
 [assembly: AssemblyProduct("FFmpeg Convert")]
 [assembly: AssemblyCompany("DVLCE")]
 [assembly: AssemblyCopyright("MIT with Commons Clause")]
-[assembly: AssemblyVersion("1.4.1.0")]
-[assembly: AssemblyFileVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.4.3.0")]
+[assembly: AssemblyFileVersion("1.4.3.0")]
 
 static class FFmpegConvertLauncher
 {
@@ -69,11 +69,18 @@ static class FFmpegConvertLauncher
 
         if (files.Count == 0) return 0;
 
-        string listFile = Path.Combine(tempDir, "ffmpeg_convert_batch.txt");
+        string listFile = MakeListFilePath(tempDir);
         File.WriteAllLines(listFile, files.ToArray(), new UTF8Encoding(true));
 
         StartScript("-ListFile \"" + listFile + "\"");
         return 0;
+    }
+
+    internal static string MakeListFilePath(string tempDir)
+    {
+        // A unique list file per batch, so a second right-click cannot overwrite
+        // a list the script has not read yet.
+        return Path.Combine(tempDir, "ffmpeg_convert_" + Guid.NewGuid().ToString("N") + ".txt");
     }
 
     static void StartScript(string scriptArgs)
